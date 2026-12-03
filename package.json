@@ -1,12 +1,17 @@
 {
   "name": "martin-luk-cloudflare-deploy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o public/styles.css --minify",
+    "watch:css": "tailwindcss -i src/input.css -o public/styles.css --watch",
+    "test": "node --test tests/*.test.mjs",
     "dev": "wrangler pages dev public",
-    "deploy": "wrangler pages deploy public --project-name=martin-luk-calculator"
+    "deploy": "npm run build:css && npm test && wrangler pages deploy public --project-name=martin-luk-calculator"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "wrangler": "^4.0.0"
   }
 }
