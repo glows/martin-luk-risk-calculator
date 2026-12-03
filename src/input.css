@@ -3,36 +3,115 @@
 @source "../public/app.js";
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --color-terminal-bg: #090c10;
-  --color-terminal-card: #11161f;
-  --color-terminal-border: #1f2937;
-  --color-terminal-hover: #1a2230;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-terminal-bg: #070a0f;
+  --color-terminal-card: #0e131c;
+  --color-terminal-border: #1e293b;
+  --color-terminal-hover: #161e2e;
   --color-terminal-accent: #10b981;
   --color-terminal-short: #f43f5e;
 }
 
-body {
-  background-color: #090c10;
-  background-image:
-    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 45%),
-    radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.06) 0px, transparent 45%);
-  color: #e2e8f0;
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #070a0f;
+    background-image:
+      radial-gradient(ellipse 65% 40% at 10% -5%, rgba(16, 185, 129, 0.09) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 38% at 92% -5%, rgba(6, 182, 212, 0.08) 0%, transparent 60%),
+      radial-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    color: #e2e8f0;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 精致暗色滚动条 */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
 }
 
-/* 自定义滑块样式 */
+/* 玻璃拟态终端卡片与层级系统 */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 22, 33, 0.92) 0%, rgba(11, 15, 24, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.hero-panel {
+  background: linear-gradient(180deg, rgba(17, 25, 39, 0.96) 0%, rgba(11, 16, 26, 0.96) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -16px rgba(0, 0, 0, 0.72);
+}
+
+.kpi-tile {
+  background: linear-gradient(180deg, rgba(15, 23, 36, 0.9) 0%, rgba(10, 15, 25, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.kpi-tile:hover {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.metric-chip {
+  background: rgba(12, 18, 29, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.metric-chip:hover {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(17, 25, 39, 0.95);
+}
+
+/* 自定义滑块：带进度填充轨道 */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  background: transparent;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--range-accent, #10b981) 0%,
+    var(--range-accent, #10b981) var(--range-pct, 30%),
+    #1e293b var(--range-pct, 30%),
+    #1e293b 100%
+  );
+  cursor: pointer;
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
   width: 100%;
   height: 6px;
   cursor: pointer;
-  background: #1e293b;
+  background: transparent;
   border-radius: 999px;
 }
 
@@ -40,24 +119,25 @@ input[type="range"]::-webkit-slider-thumb {
   height: 18px;
   width: 18px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--range-accent, #10b981);
   cursor: pointer;
   -webkit-appearance: none;
   margin-top: -6px;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-  border: 2px solid #090c10;
-  transition: transform 0.15s ease;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), 0 2px 8px rgba(0, 0, 0, 0.6);
+  border: 2px solid #070a0f;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.24), 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 
 input[type="range"]::-moz-range-track {
   width: 100%;
   height: 6px;
   cursor: pointer;
-  background: #1e293b;
+  background: transparent;
   border-radius: 999px;
 }
 
@@ -65,10 +145,18 @@ input[type="range"]::-moz-range-thumb {
   height: 18px;
   width: 18px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--range-accent, #10b981);
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-  border: 2px solid #090c10;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  border: 2px solid #070a0f;
+}
+
+.range-amber {
+  --range-accent: #f59e0b;
+}
+
+.range-amber::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 /* 隐藏数字输入框默认箭头 */
@@ -83,8 +171,37 @@ input[type="number"] {
   appearance: textfield;
 }
 
-.glass-panel {
-  background: rgba(17, 22, 31, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* 检查表勾选高亮 */
+.checklist-item {
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  background: rgba(12, 18, 29, 0.55);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.checklist-item:has(input:checked) {
+  border-color: rgba(16, 185, 129, 0.26);
+  background: rgba(16, 185, 129, 0.055);
+}
+
+.checklist-item:hover {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* 输入框统一焦点光环 */
+.terminal-input {
+  background: rgba(7, 10, 16, 0.85);
+  border: 1px solid rgba(71, 85, 105, 0.65);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.terminal-input:focus {
+  outline: none;
+  background: rgba(7, 10, 16, 1);
+  border-color: rgba(16, 185, 129, 0.85);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.terminal-input-danger:focus {
+  border-color: rgba(244, 63, 94, 0.85);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
 }

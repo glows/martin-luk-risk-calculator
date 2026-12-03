@@ -501,6 +501,68 @@ function renderLiveTerminalBar(d) {
     ? 'w-1.5 h-1.5 rounded-full bg-amber-400'
     : 'w-1.5 h-1.5 rounded-full bg-emerald-400';
   sourceText.textContent = `${d.source} · 更新于 ${nowStr}`;
+
+  // 更新日内区间位置指示条 (LoD -> HoD)
+  const span = d.highOfDay - d.lowOfDay;
+  const rangePct = span > 0 ? Math.min(100, Math.max(0, ((d.lastPrice - d.lowOfDay) / span) * 100)) : 50;
+  const rangePctEl = document.getElementById('intradayRangePct');
+  if (rangePctEl) {
+    rangePctEl.textContent = `${rangePct.toFixed(0)}%`;
+    document.getElementById('rangeLoDLabel').textContent = fmtPrice(d.lowOfDay);
+    document.getElementById('rangeHoDLabel').textContent = fmtPrice(d.highOfDay);
+    document.getElementById('intradayRangeFill').style.width = `${rangePct}%`;
+    document.getElementById('intradayRangeDot').style.left = `${rangePct}%`;
+  }
+}
+
+function updateSliderFill(el) {
+  if (!el) return;
+  const min = parseFloat(el.min) || 0;
+  const max = parseFloat(el.max) || 100;
+  const val = parseFloat(el.value) || min;
+  const pct = Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100));
+  el.style.setProperty('--range-pct', `${pct}%`);
+}
+
+function updateActiveChips(ticker, equity, riskPct, runnerR) {
+  document.querySelectorAll('.ticker-chip').forEach(btn => {
+    const sym = btn.dataset.ticker;
+    const active = sym === ticker;
+    const cryptoChip = isCryptoSymbol(sym);
+    if (active) {
+      btn.className = cryptoChip
+        ? 'ticker-chip px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-200 border border-amber-400/70 ring-1 ring-amber-400/40 text-xs font-mono font-bold transition'
+        : 'ticker-chip px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/70 ring-1 ring-emerald-400/40 text-xs font-mono font-bold transition';
+    } else {
+      btn.className = cryptoChip
+        ? 'ticker-chip px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono transition'
+        : 'ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition';
+    }
+  });
+
+  document.querySelectorAll('.equity-chip').forEach(btn => {
+    const active = Number(btn.dataset.equity) === equity;
+    btn.className = active
+      ? 'equity-chip px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 transition'
+      : 'equity-chip px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition';
+  });
+
+  document.querySelectorAll('.risk-chip').forEach(btn => {
+    const active = Math.abs(Number(btn.dataset.risk) - riskPct) < 0.001;
+    btn.className = active
+      ? 'risk-chip px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold transition'
+      : 'risk-chip px-1.5 py-0.5 rounded hover:text-emerald-400 transition';
+  });
+
+  document.querySelectorAll('.runner-chip').forEach(btn => {
+    const val = Number(btn.dataset.runner);
+    const active = val === runnerR;
+    btn.className = active
+      ? 'runner-chip px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/25 text-amber-200 border border-amber-400/60 transition'
+      : val === 20
+        ? 'runner-chip px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition'
+        : 'runner-chip px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition';
+  });
 }
 
 function toggleAutoRefresh() {
@@ -787,18 +849,25 @@ function calculateAll() {
   const adrPct = Math.max(0.5, parseFloat(document.getElementById('adrInput').value) || 6.0);
   const runnerR = parseInt(document.getElementById('runnerRSlider').value, 10) || 10;
 
-  // 1. 校验单笔风险是否超过 2%
+  // 1. 同步滑块进度条、活跃快捷标签与单笔风险警告
+  updateSliderFill(document.getElementById('riskPctSlider'));
+  updateSliderFill(document.getElementById('runnerRSlider'));
+  updateActiveChips(ticker, equity, riskPct, runnerR);
+
   const riskWarningBox = document.getElementById('riskWarningBox');
   riskWarningBox.classList.toggle('hidden', riskPct <= 2.0);
 
-  // 2. 更新方向徽章
+  // 2. 更新方向徽章与 Hero 顶部状态条
   const dirBadge = document.getElementById('outputDirectionBadge');
+  const heroAccent = document.getElementById('heroAccentBar');
   if (state.direction === 'LONG') {
     dirBadge.textContent = `▲ LONG ${ticker}`;
     dirBadge.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+    if (heroAccent) heroAccent.className = 'absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400';
   } else {
     dirBadge.textContent = `▼ SHORT ${ticker}`;
     dirBadge.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+    if (heroAccent) heroAccent.className = 'absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400';
   }
 
   // 3. 校验入场价与止损价方向合理性
@@ -903,6 +972,27 @@ function calculateAll() {
   const price5R = calcTargetPrice(5);
   const priceRunner = calcTargetPrice(runnerR);
 
+  // 更新可视化 R 倍数价格标尺
+  const ladderSummary = document.getElementById('ladderSummary');
+  if (ladderSummary) {
+    const totalSpanR = 1 + Math.max(runnerR, 5);
+    const stopW = Math.max(7, (1 / totalSpanR) * 100);
+    const seg3W = (3 / totalSpanR) * 100;
+    const seg5W = (2 / totalSpanR) * 100;
+    const segRunW = Math.max(0, 100 - stopW - seg3W - seg5W);
+    document.getElementById('ladderStopBar').style.width = `${stopW.toFixed(1)}%`;
+    document.getElementById('ladder3RBar').style.width = `${seg3W.toFixed(1)}%`;
+    document.getElementById('ladder5RBar').style.width = `${seg5W.toFixed(1)}%`;
+    document.getElementById('ladderRunnerBar').style.width = `${segRunW.toFixed(1)}%`;
+    ladderSummary.textContent = `1R 风险 : ${runnerR}R 尾仓空间`;
+    document.getElementById('ladderStopPrice').textContent = fmtPrice(stopPrice);
+    document.getElementById('ladderEntryPrice').textContent = fmtPrice(entryPrice);
+    document.getElementById('ladder3RPrice').textContent = fmtPrice(price3R);
+    document.getElementById('ladder5RPrice').textContent = fmtPrice(price5R);
+    document.getElementById('ladderRunnerLabel').textContent = `+${runnerR}R 尾仓`;
+    document.getElementById('ladderRunnerPrice').textContent = fmtPrice(priceRunner);
+  }
+
   document.getElementById('tableStopPrice').textContent = fmtPrice(stopPrice);
   document.getElementById('tableStopPct').textContent = `${calcMovePct(stopPrice) >= 0 ? '+' : ''}${calcMovePct(stopPrice).toFixed(2)}%`;
   document.getElementById('tableStopLossDollar').textContent = `-${fmtCurrency(m.effectiveRiskDollar, 0)}`;
@@ -958,15 +1048,22 @@ function updateChecklist() {
   checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
 
   const badge = document.getElementById('checklistScoreBadge');
+  const progressBar = document.getElementById('checklistProgressBar');
+  const pct = (checkedCount / 5) * 100;
+  if (progressBar) progressBar.style.width = `${pct}%`;
+
   if (checkedCount === 5) {
     badge.textContent = '得分: 5/5 (A+ 级标准信号)';
     badge.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+    if (progressBar) progressBar.className = 'h-full bg-emerald-400 rounded-full transition-all duration-300';
   } else if (checkedCount >= 3) {
     badge.textContent = `得分: ${checkedCount}/5 (B 级 · 建议减半风险)`;
     badge.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+    if (progressBar) progressBar.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
   } else {
     badge.textContent = `得分: ${checkedCount}/5 (不达标 · 严禁强行交易)`;
     badge.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
+    if (progressBar) progressBar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
   }
 }
 

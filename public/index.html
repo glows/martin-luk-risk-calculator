@@ -77,14 +77,15 @@
     <main class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4">
 
         <!-- 新增模块：顶部实时行情与 Martin Luk 均线/ADR% 自动拉取终端 (Live Market Data Terminal Bar) -->
-        <section class="mb-5 glass-panel rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-800/90 relative overflow-hidden">
+        <section class="mb-5 glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/80 via-cyan-400/70 to-transparent"></div>
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
                 
                 <!-- 左侧：代码搜索框 + 快捷热门动量股标签 -->
                 <div class="flex flex-wrap items-center gap-2.5">
                     <div class="relative flex items-center">
                         <span class="absolute left-3 text-xs font-mono text-emerald-400 font-bold">$</span>
-                        <input type="text" id="liveTickerSearch" value="NVDA" placeholder="输入代码 (如 NVDA, BTCUSDT)" onkeydown="if(event.key==='Enter') fetchMarketData()" class="w-36 sm:w-44 bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl pl-7 pr-3 py-2 text-sm font-mono font-bold text-white uppercase focus:outline-none transition">
+                        <input type="text" id="liveTickerSearch" value="NVDA" placeholder="输入代码 (如 NVDA, BTCUSDT)" onkeydown="if(event.key==='Enter') fetchMarketData()" class="terminal-input w-36 sm:w-44 rounded-xl pl-7 pr-3 py-2 text-sm font-mono font-bold text-white uppercase">
                     </div>
 
                     <button id="fetchLiveBtn" onclick="fetchMarketData()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs sm:text-sm font-mono shadow-lg shadow-emerald-500/20 transition active:scale-95">
@@ -101,14 +102,14 @@
                     <!-- 热门动量股与加密标的快捷 Chips -->
                     <div class="flex items-center flex-wrap gap-1.5 pl-1">
                         <span class="text-[11px] font-mono text-slate-500 mr-0.5">焦点池:</span>
-                        <button onclick="quickSelectTicker('NVDA')" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">NVDA</button>
-                        <button onclick="quickSelectTicker('PLTR')" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">PLTR</button>
-                        <button onclick="quickSelectTicker('TSLA')" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">TSLA</button>
-                        <button onclick="quickSelectTicker('APP')" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">APP</button>
-                        <button onclick="quickSelectTicker('MSTR')" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">MSTR</button>
-                        <button onclick="quickSelectTicker('SMCI')" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">SMCI</button>
-                        <button onclick="quickSelectTicker('BTCUSDT')" class="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono transition">BTCUSDT</button>
-                        <button onclick="quickSelectTicker('SOLUSDT')" class="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono transition">SOLUSDT</button>
+                        <button data-ticker="NVDA" onclick="quickSelectTicker('NVDA')" class="ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">NVDA</button>
+                        <button data-ticker="PLTR" onclick="quickSelectTicker('PLTR')" class="ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">PLTR</button>
+                        <button data-ticker="TSLA" onclick="quickSelectTicker('TSLA')" class="ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">TSLA</button>
+                        <button data-ticker="APP" onclick="quickSelectTicker('APP')" class="ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">APP</button>
+                        <button data-ticker="MSTR" onclick="quickSelectTicker('MSTR')" class="ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">MSTR</button>
+                        <button data-ticker="SMCI" onclick="quickSelectTicker('SMCI')" class="ticker-chip px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-800 text-xs font-mono transition">SMCI</button>
+                        <button data-ticker="BTCUSDT" onclick="quickSelectTicker('BTCUSDT')" class="ticker-chip px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono transition">BTCUSDT</button>
+                        <button data-ticker="SOLUSDT" onclick="quickSelectTicker('SOLUSDT')" class="ticker-chip px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono transition">SOLUSDT</button>
                     </div>
                 </div>
 
@@ -128,7 +129,7 @@
             <!-- 中部：6宫格实时行情与日线关键指标条 (Live Metrics Strip) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 my-3.5">
                 <!-- 最新现价 -->
-                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+                <div class="metric-chip p-3 rounded-xl">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                         <span>最新现价 (LAST)</span>
                         <span id="liveChangeBadge" class="text-slate-400 font-bold">--</span>
@@ -138,7 +139,7 @@
                 </div>
 
                 <!-- 当日最低价 LoD (做多 Shakeout 关键锚点) -->
-                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+                <div class="metric-chip p-3 rounded-xl">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                         <span>当日最低 (LoD)</span>
                         <span class="text-emerald-400">做多止损锚点</span>
@@ -148,7 +149,7 @@
                 </div>
 
                 <!-- 当日最高价 HoD (做空 Parabolic 关键锚点) -->
-                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+                <div class="metric-chip p-3 rounded-xl">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                         <span>当日最高 (HoD)</span>
                         <span class="text-rose-400">做空止损锚点</span>
@@ -158,7 +159,7 @@
                 </div>
 
                 <!-- 日线 9 EMA (强势领涨生命线) -->
-                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+                <div class="metric-chip p-3 rounded-xl">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                         <span>日线 9 EMA</span>
                         <span class="text-cyan-400">短线加速均线</span>
@@ -168,7 +169,7 @@
                 </div>
 
                 <!-- 日线 21 EMA (核心回踩共振均线) -->
-                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+                <div class="metric-chip p-3 rounded-xl">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                         <span>日线 21 EMA</span>
                         <span class="text-purple-400">波段回调中枢</span>
@@ -178,13 +179,29 @@
                 </div>
 
                 <!-- 自动计算的 20日 ADR% -->
-                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+                <div class="metric-chip p-3 rounded-xl">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                         <span>20日 ADR% (实测)</span>
                         <span class="text-amber-400">日均振幅</span>
                     </div>
                     <div id="liveAdr20" class="text-lg sm:text-xl font-mono font-bold text-amber-300 mt-0.5">--</div>
                     <div id="liveHalfAdr" class="text-[11px] font-mono text-slate-400">0.5x ADR 阈值: --</div>
+                </div>
+            </div>
+
+            <!-- 日内区间位置指示条 (Intraday LoD - HoD Position Bar) -->
+            <div class="mb-3 px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-800/70 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-[11px] font-mono">
+                <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                    <span class="text-slate-400">日内振幅位置 (LoD → HoD)</span>
+                    <span id="intradayRangePct" class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">--%</span>
+                </div>
+                <div class="flex-1 flex items-center gap-2">
+                    <span id="rangeLoDLabel" class="text-emerald-400 shrink-0">--</span>
+                    <div class="relative flex-1 h-2 rounded-full bg-slate-800/90 overflow-visible">
+                        <div id="intradayRangeFill" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-rose-400 transition-all duration-300" style="width: 50%"></div>
+                        <div id="intradayRangeDot" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white border-2 border-slate-950 shadow-md transition-all duration-300" style="left: 50%"></div>
+                    </div>
+                    <span id="rangeHoDLabel" class="text-rose-400 shrink-0">--</span>
                 </div>
             </div>
 
@@ -316,15 +333,15 @@
                             <div class="flex justify-between items-center mb-1.5">
                                 <label class="text-xs text-slate-300 font-medium">账户总净值 (Account Equity)</label>
                                 <div class="flex gap-1">
-                                    <button onclick="setEquity(10000)" class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">$10k</button>
-                                    <button onclick="setEquity(20000)" class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="USIC 锦标赛标准组">$20k</button>
-                                    <button onclick="setEquity(50000)" class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">$50k</button>
-                                    <button onclick="setEquity(100000)" class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">$100k</button>
+                                    <button data-equity="10000" onclick="setEquity(10000)" class="equity-chip px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">$10k</button>
+                                    <button data-equity="20000" onclick="setEquity(20000)" class="equity-chip px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="USIC 锦标赛标准组">$20k</button>
+                                    <button data-equity="50000" onclick="setEquity(50000)" class="equity-chip px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">$50k</button>
+                                    <button data-equity="100000" onclick="setEquity(100000)" class="equity-chip px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">$100k</button>
                                 </div>
                             </div>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm">$</span>
-                                <input type="number" id="equityInput" value="50000" min="100" step="any" oninput="savePreferences(); calculateAll()" class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-emerald-500 rounded-lg pl-8 pr-4 py-2.5 text-base font-mono font-bold text-white focus:outline-none transition">
+                                <input type="number" id="equityInput" value="50000" min="100" step="any" oninput="savePreferences(); calculateAll()" class="terminal-input w-full rounded-lg pl-8 pr-4 py-2.5 text-base font-mono font-bold text-white">
                             </div>
                         </div>
 
@@ -341,11 +358,11 @@
                                 </div>
                             </div>
                             <input type="range" id="riskPctSlider" min="0.1" max="3.0" step="0.05" value="1.0" oninput="syncRiskSlider('slider')" class="w-full my-1">
-                            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
-                                <button onclick="setRiskPct(0.5)" class="hover:text-emerald-400 transition">0.5% (试盘/逆势)</button>
-                                <button onclick="setRiskPct(1.0)" class="hover:text-emerald-400 transition">1.0% (标准仓)</button>
-                                <button onclick="setRiskPct(1.5)" class="hover:text-emerald-400 transition">1.5% (A+机会)</button>
-                                <button onclick="setRiskPct(2.0)" class="hover:text-amber-400 transition">2.0% (绝对上限)</button>
+                            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1.5">
+                                <button data-risk="0.5" onclick="setRiskPct(0.5)" class="risk-chip px-1.5 py-0.5 rounded hover:text-emerald-400 transition">0.5% 试盘</button>
+                                <button data-risk="1.0" onclick="setRiskPct(1.0)" class="risk-chip px-1.5 py-0.5 rounded hover:text-emerald-400 transition">1.0% 标准</button>
+                                <button data-risk="1.5" onclick="setRiskPct(1.5)" class="risk-chip px-1.5 py-0.5 rounded hover:text-emerald-400 transition">1.5% A+级</button>
+                                <button data-risk="2.0" onclick="setRiskPct(2.0)" class="risk-chip px-1.5 py-0.5 rounded hover:text-amber-400 transition">2.0% 上限</button>
                             </div>
 
                             <!-- 超过 2.0% 风险警告框 -->
@@ -393,7 +410,7 @@
                                 <label class="block text-xs text-slate-300 font-medium mb-1.5">入场价格 (Entry Price)</label>
                                 <div class="relative">
                                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm">$</span>
-                                    <input type="number" id="entryPriceInput" value="120.00" min="0.0001" step="any" oninput="calculateAll()" class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-emerald-500 rounded-lg pl-7 pr-3 py-2.5 text-base font-mono font-bold text-white focus:outline-none transition">
+                                    <input type="number" id="entryPriceInput" value="120.00" min="0.0001" step="any" oninput="calculateAll()" class="terminal-input w-full rounded-lg pl-7 pr-3 py-2.5 text-base font-mono font-bold text-white">
                                 </div>
                                 <p class="text-[11px] text-slate-400 mt-1 font-mono">5m/15m 反转 K 线高点突破价</p>
                             </div>
@@ -403,7 +420,7 @@
                                 <label class="block text-xs text-slate-300 font-medium mb-1.5">止损价格 (Stop Loss Price)</label>
                                 <div class="relative">
                                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm">$</span>
-                                    <input type="number" id="stopPriceInput" value="117.60" min="0.0001" step="any" oninput="calculateAll()" class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-rose-500 rounded-lg pl-7 pr-3 py-2.5 text-base font-mono font-bold text-rose-400 focus:outline-none transition">
+                                    <input type="number" id="stopPriceInput" value="117.60" min="0.0001" step="any" oninput="calculateAll()" class="terminal-input terminal-input-danger w-full rounded-lg pl-7 pr-3 py-2.5 text-base font-mono font-bold text-rose-400">
                                 </div>
                                 <p id="stopLogicHint" class="text-[11px] text-slate-400 mt-1 font-mono">Shakeout 洗盘 K 线最低点 (LOD)</p>
                             </div>
@@ -440,7 +457,7 @@
 
                 <!-- 卡片 3: 盘前/盘中微观执行检查清单 (Interactive Checklist) -->
                 <div class="glass-panel rounded-2xl p-5 shadow-xl">
-                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                    <div class="flex items-center justify-between pb-3 mb-2.5 border-b border-slate-800">
                         <div class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             <h2 class="font-bold text-sm text-white uppercase tracking-wider">3. Martin Luk 微观执行纪律检查表</h2>
@@ -449,37 +466,40 @@
                             得分: 5/5 (A+ 级)
                         </span>
                     </div>
+                    <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mb-3">
+                        <div id="checklistProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+                    </div>
 
                     <div class="space-y-2 text-xs" id="checklistContainer">
-                        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer transition">
+                        <label class="checklist-item flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer">
                             <input type="checkbox" checked onchange="updateChecklist()" class="mt-0.5 rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-0">
                             <div>
                                 <div class="font-medium text-slate-200">高流动性与最强叙事风口 (Liquidity & Theme)</div>
                                 <div class="text-slate-400 text-[11px]">市值 > $1B (或极端异常天量)，属于当前资金扎堆的领涨核心板块</div>
                             </div>
                         </label>
-                        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer transition">
+                        <label class="checklist-item flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer">
                             <input type="checkbox" checked onchange="updateChecklist()" class="mt-0.5 rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-0">
                             <div>
                                 <div class="font-medium text-slate-200">日线均线多头排列 / 极强趋势状态 (EMA Alignment)</div>
                                 <div class="text-slate-400 text-[11px]">做多要求日线 9 EMA > 21 EMA > 50 EMA；做空要求日线抛物线连阳加速延伸</div>
                             </div>
                         </label>
-                        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer transition">
+                        <label class="checklist-item flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer">
                             <input type="checkbox" checked onchange="updateChecklist()" class="mt-0.5 rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-0">
                             <div>
                                 <div class="font-medium text-slate-200">关键位多指标共振锚定 (EMA + Anchored VWAP)</div>
                                 <div class="text-slate-400 text-[11px]">价格触及日线 9/21 EMA 与催化剂日（财报/突破日）AVWAP 的狭窄收敛支撑区</div>
                             </div>
                         </label>
-                        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer transition">
+                        <label class="checklist-item flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer">
                             <input type="checkbox" checked onchange="updateChecklist()" class="mt-0.5 rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-0">
                             <div>
                                 <div class="font-medium text-slate-200">小周期清扫流动性 + V型反转 (Shakeout + V-Recovery)</div>
                                 <div class="text-slate-400 text-[11px]">避开开盘前15分钟杂波，5m/15m 跌破支撑扫止损后迅速放量 V 反（拒绝底部钝化横盘）</div>
                             </div>
                         </label>
-                        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer transition">
+                        <label class="checklist-item flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer">
                             <input type="checkbox" checked onchange="updateChecklist()" class="mt-0.5 rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-0">
                             <div>
                                 <div class="font-medium text-slate-200">无条件执行极窄止损 & 准备好 Re-entry (Zero Ego)</div>
@@ -518,7 +538,8 @@
                 </div>
 
                 <!-- 核心输出面板：4宫格高对比度量化指标 -->
-                <div class="glass-panel rounded-2xl p-5 shadow-xl relative overflow-hidden">
+                <div class="hero-panel rounded-2xl p-5 relative overflow-hidden">
+                    <div id="heroAccentBar" class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400"></div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
                         <div class="flex items-center gap-2">
                             <span id="outputDirectionBadge" class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
@@ -535,10 +556,10 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
                         
                         <!-- 指标 1: 建议交易股数 -->
-                        <div class="p-4 rounded-xl bg-slate-900/95 border border-slate-800 flex flex-col justify-between">
+                        <div class="kpi-tile p-4 rounded-xl flex flex-col justify-between ring-1 ring-emerald-500/20">
                             <div class="flex items-center justify-between text-xs text-slate-400">
-                                <span>建议执行股数 (Shares)</span>
-                                <span class="font-mono text-[11px] text-emerald-400">ORDER SIZE</span>
+                                <span>建议执行数量 (Size)</span>
+                                <span class="font-mono text-[11px] text-emerald-400 font-semibold">ORDER SIZE</span>
                             </div>
                             <div class="my-2">
                                 <div id="outShares" class="text-2xl sm:text-3xl font-mono font-bold text-white tracking-tight">208 <span class="text-xs font-normal text-slate-400">股</span></div>
@@ -549,7 +570,7 @@
                         </div>
 
                         <!-- 指标 2: 名义总仓位金额 & 占比 -->
-                        <div class="p-4 rounded-xl bg-slate-900/95 border border-slate-800 flex flex-col justify-between">
+                        <div class="kpi-tile p-4 rounded-xl flex flex-col justify-between">
                             <div class="flex items-center justify-between text-xs text-slate-400">
                                 <span>名义总仓位 (Position $)</span>
                                 <span id="outPosPctBadge" class="font-mono text-xs font-bold text-cyan-400">50.0% 净值</span>
@@ -558,12 +579,12 @@
                                 <div id="outPositionValue" class="text-2xl sm:text-3xl font-mono font-bold text-white tracking-tight">$24,960</div>
                             </div>
                             <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
-                                <div id="posSizeBar" class="bg-cyan-400 h-full transition-all duration-300" style="width: 50%"></div>
+                                <div id="posSizeBar" class="bg-gradient-to-r from-cyan-400 to-emerald-400 h-full transition-all duration-300" style="width: 50%"></div>
                             </div>
                         </div>
 
                         <!-- 指标 3: 实际生效风险 (1R) -->
-                        <div class="p-4 rounded-xl bg-slate-900/95 border border-slate-800 flex flex-col justify-between">
+                        <div class="kpi-tile p-4 rounded-xl flex flex-col justify-between">
                             <div class="flex items-center justify-between text-xs text-slate-400">
                                 <span>实际生效风险 (1R Risk)</span>
                                 <span id="outEffRiskPct" class="font-mono text-xs font-bold text-rose-400">1.00% 净值</span>
@@ -577,10 +598,10 @@
                         </div>
 
                         <!-- 指标 4: 止损距离幅度 & 每股风险 -->
-                        <div class="p-4 rounded-xl bg-slate-900/95 border border-slate-800 flex flex-col justify-between">
+                        <div class="kpi-tile p-4 rounded-xl flex flex-col justify-between">
                             <div class="flex items-center justify-between text-xs text-slate-400">
                                 <span>止损幅度 (Stop Dist)</span>
-                                <span class="font-mono text-[11px] text-slate-400">PER SHARE</span>
+                                <span class="font-mono text-[11px] text-slate-400">PER UNIT</span>
                             </div>
                             <div class="my-2">
                                 <div id="outStopDistancePct" class="text-2xl sm:text-3xl font-mono font-bold text-amber-400 tracking-tight">2.00%</div>
@@ -626,6 +647,42 @@
                             <span class="px-2 text-slate-400">首轮 1/3 锁利点:</span>
                             <button onclick="setFirstTrimR(3)" id="trim-3r-btn" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold transition">3R</button>
                             <button onclick="setFirstTrimR(5)" id="trim-5r-btn" class="px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition">5R</button>
+                        </div>
+                    </div>
+
+                    <!-- 可视化 R 倍数盈亏比价格标尺 (Visual R-Multiple Track) -->
+                    <div class="mb-4 p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/80">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                            <span>非对称盈亏比标尺 (Risk vs Reward Runway)</span>
+                            <span id="ladderSummary" class="text-emerald-400 font-semibold">1R 风险 : 10R 尾仓空间</span>
+                        </div>
+                        <div class="flex h-2.5 w-full rounded-full overflow-hidden bg-slate-900 gap-0.5">
+                            <div id="ladderStopBar" class="bg-rose-500/85 transition-all duration-300" style="width: 10%"></div>
+                            <div id="ladder3RBar" class="bg-emerald-500/85 transition-all duration-300" style="width: 27%"></div>
+                            <div id="ladder5RBar" class="bg-teal-400/85 transition-all duration-300" style="width: 18%"></div>
+                            <div id="ladderRunnerBar" class="bg-gradient-to-r from-amber-400 to-amber-300 transition-all duration-300" style="width: 45%"></div>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1 mt-2 text-[11px] font-mono">
+                            <div>
+                                <div class="text-rose-400 font-bold">-1R 止损</div>
+                                <div id="ladderStopPrice" class="text-slate-300">$117.60</div>
+                            </div>
+                            <div>
+                                <div class="text-slate-300 font-bold">0R 入场</div>
+                                <div id="ladderEntryPrice" class="text-slate-400">$120.00</div>
+                            </div>
+                            <div>
+                                <div class="text-emerald-400 font-bold">+3R</div>
+                                <div id="ladder3RPrice" class="text-slate-300">$127.20</div>
+                            </div>
+                            <div>
+                                <div class="text-teal-400 font-bold">+5R</div>
+                                <div id="ladder5RPrice" class="text-slate-300">$132.00</div>
+                            </div>
+                            <div class="text-right">
+                                <div id="ladderRunnerLabel" class="text-amber-300 font-bold">+10R 尾仓</div>
+                                <div id="ladderRunnerPrice" class="text-slate-200 font-semibold">$144.00</div>
+                            </div>
                         </div>
                     </div>
 
@@ -716,14 +773,14 @@
                                 <span>尾仓 (2/3 仓位) 沿日线 9 EMA 趋势奔跑目标倍数推演:</span>
                             </label>
                             <div class="flex items-center gap-1.5">
-                                <button onclick="setRunnerR(5)" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">5R</button>
-                                <button onclick="setRunnerR(10)" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">10R</button>
-                                <button onclick="setRunnerR(15)" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">15R</button>
-                                <button onclick="setRunnerR(20)" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30">20R (主升浪大牛)</button>
+                                <button data-runner="5" onclick="setRunnerR(5)" class="runner-chip px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition">5R</button>
+                                <button data-runner="10" onclick="setRunnerR(10)" class="runner-chip px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition">10R</button>
+                                <button data-runner="15" onclick="setRunnerR(15)" class="runner-chip px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition">15R</button>
+                                <button data-runner="20" onclick="setRunnerR(20)" class="runner-chip px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition">20R 主升浪</button>
                             </div>
                         </div>
 
-                        <input type="range" id="runnerRSlider" min="3" max="25" step="1" value="10" oninput="savePreferences(); calculateAll()" class="w-full my-2">
+                        <input type="range" id="runnerRSlider" min="3" max="25" step="1" value="10" oninput="savePreferences(); calculateAll()" class="range-amber w-full my-2">
 
                         <!-- 综合战役推演结果汇总栏 -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 pt-3 border-t border-slate-800/90">
